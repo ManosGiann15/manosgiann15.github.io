@@ -18,6 +18,18 @@
 <meta name="twitter:description" content="Robotics and machine-learning engineer. Autonomous perception and graph neural networks." />
 <meta name="twitter:image" content="https://manosgiann15.github.io/assets/og-image.jpg" />
 
+<script>
+  /* begin the scan while the rest of the page is still loading */
+  try {
+    var tall = innerWidth < 761 || innerWidth / innerHeight < .85;
+    window.__scanWorkers = [0, 1].map(function (part) {
+      var w = new Worker('assets/js/scan/worker.js', { type: 'module' });
+      w.queue = []; w.onmessage = function (e) { w.queue.push(e); }; w.onerror = function () { w.failed = true; };
+      w.postMessage({ n: tall || Math.min(innerWidth, innerHeight) < 500 ? 20000 : 60000, aspect: innerWidth / innerHeight, form: tall ? 'tall' : 'wide', part: part });
+      return w;
+    });
+  } catch (e) {}
+</script>
 <link rel="icon" href="assets/favicon.ico" sizes="any" />
 <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32" />
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
@@ -366,14 +378,21 @@
 
   :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
 </style>
+<link rel="stylesheet" href="assets/css/home.css" />
+<link rel="modulepreload" href="assets/js/scan/scan.js" />
+<link rel="modulepreload" href="assets/three/three.module.min.js" />
 </head>
 <body>
 
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="scan" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div class="tags" aria-hidden="true"><span data-tag="neutrino">Neutrino</span><span data-tag="muon">Muon</span><span data-tag="neutrino2">Neutrino</span><span data-tag="light">Cherenkov light</span></div>
+
 <header class="nav">
-  <div class="wrap nav-inner">
-    <a class="brand" href="#top"><span class="dot"></span>manos.giannakis</a>
-    <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
-    <nav class="links" id="menu">
+  <div class="bar">
+    <a class="brand" href="#top">Manos Giannakis</a>
+    <nav class="links" id="menu" aria-label="Main">
       <a href="#about">About</a>
       <a href="#work">Work</a>
       <a href="#research">Research</a>
@@ -382,31 +401,63 @@
       <a href="#skills">Skills</a>
       <a href="#contact">Contact</a>
     </nav>
+    <a class="cv" href="assets/EmmanouilGiannakisCV.pdf" target="_blank" rel="noopener">Download CV</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
   </div>
 </header>
 
-<!-- ============ HERO ============ -->
-<section class="hero" id="top">
-  <canvas id="field" aria-hidden="true"></canvas>
-  <div class="wrap hero-inner">
-    <div class="status reveal">
-      <span>Athens, Greece</span>
-      <span>Autonomous Perception · AI Research</span>
-      <span><b>● Available for Freelance</b></span>
+<main id="main">
+<!-- ============ FIG 1, HERO ============ -->
+<section class="scene hero" id="top" data-scene="lidar">
+  <div class="stage">
+    <div class="copy">
+      <p class="open">Open to health tech roles</p>
+      <p class="base"><span>Athens, Greece</span><span>Autonomous Perception · AI Research</span></p>
+      <h1>Manos Giannakis</h1>
+      <p class="what">Robotics &amp; Machine Learning Engineer</p>
+      <p class="lead">I led the Autonomous System of <strong>NTUA's Prom Racing</strong> and researched graph neural networks at <strong>NCSR Demokritos</strong>.</p>
+      <div class="actions">
+        <a class="action main" href="assets/EmmanouilGiannakisCV.pdf" target="_blank" rel="noopener">Download CV</a>
+        <a class="action" href="#projects">See the work</a>
+        <a class="action" href="#contact">Get in touch</a>
+      </div>
+      <ul class="roles" aria-label="Recent roles">
+        <li><a href="#philon">Artificial Intelligence Engineer <span class="yr">Aug 2026 — Oct 2026</span><span>Philon</span></a></li>
+        <li><a href="#prom">Head of Autonomous System <span class="yr">Sept 2024 — Sept 2025</span><span>Prom Racing FSAE</span></a></li>
+        <li><a href="#demokritos">Student Researcher <span class="yr">Sept 2024 — Present</span><span>NCSR Demokritos</span></a></li>
+      </ul>
     </div>
-    <h1 class="name reveal">Manos<br>Giannakis</h1>
-    <p class="role reveal">Robotics &amp; Machine Learning Engineer</p>
-    <p class="lede reveal">I led the Autonomous System of <strong> NTUA's Prom Racing</strong> and researched graph neural networks at <strong>NCSR Demokritos</strong>.</p>
-    <div class="cta-row reveal">
-      <a class="btn btn-primary" href="#projects">See the work <span class="arrow">↗</span></a>
-      <a class="btn btn-ghost" href="assets/EmmanouilGiannakisCV.pdf" target="_blank" rel="noopener">Download CV <span class="arrow">↗</span></a>
-      <a class="btn btn-ghost" href="#contact">Get in touch</a>
+    <p class="figcap"><b>Fig. 1</b>Simulated LiDAR scan of a Formula Student track</p>
+  </div>
+</section>
+
+<!-- ============ FIG 2, PHILON ============ -->
+<section class="scene philon" id="philon" data-scene="robot">
+  <div class="stage">
+    <div class="copy">
+      <p class="when">Aug 2026 — Oct 2026</p>
+      <h2>Artificial Intelligence Engineer</h2>
+      <p class="org">Philon · Freelancer (Contract)</p>
+      <dl class="nums">
+        <div><dt>4.3&times;</dt><dd>faster inference</dd></div>
+        <div><dt>0.933</dt><dd>accuracy</dd></div>
+      </dl>
+      <div class="detail">
+      <ul class="points">
+        <li>Two-month freelance contract to deliver a per-frame video classifier. The existing pipeline wasn't usable, so I <strong>built it from scratch</strong>, starting with a hand-labelled held-out test set.</li>
+        <li>Used <strong>knowledge distillation</strong>, prompting a teacher model to classify frames as training targets, and replaced whole-frame mean pooling with <strong>region pooling</strong> over the parts of the frame most likely to carry the signal, the largest single gain in the metrics.</li>
+        <li>Built a classifier around a ~400M-parameter encoder, reaching <strong>0.895 precision</strong> and <strong>0.933 accuracy</strong>.</li>
+        <li>Compressed it to an encoder with <strong>~5&times; fewer parameters</strong>, holding <strong>0.840 precision</strong>, and pipelined inference so the GPU is never idle, cutting inference from <strong>7.37 to 1.72 ms/frame (4.3&times; faster)</strong>.</li>
+      </ul>
+      <a class="action" href="projects/philon.html">Read the Philon project</a>
+      </div>
     </div>
+    <p class="figcap"><b>Fig. 2</b>Illustrative humanoid robot</p>
   </div>
 </section>
 
 <!-- ============ ABOUT ============ -->
-<section id="about" class="wrap">
+<section id="about" class="wrap" data-scene="quiet">
   <div class="about-grid reveal">
     <div class="about-body">
       <div class="eyebrow">About</div>
@@ -415,7 +466,7 @@
       <p class="sub">I'm now applying that same robotics and AI experience to healthcare, working on research aimed at improving patient outcomes.</p>
     </div>
     <aside class="facts">
-      <img class="media ratio-1-1" src="assets/portrait.png" alt="Manos Giannakis" style="object-position:center 20%">
+      <img loading="lazy" decoding="async" class="media ratio-1-1" src="assets/portrait.png" alt="Manos Giannakis" style="object-position:center 20%">
       <div class="fact"><span class="k">Based in</span><span class="v">Athens, Greece</span></div>
       <div class="fact"><span class="k">Focus</span><span class="v">Perception · ML research</span></div>
       <div class="fact"><span class="k">Degree</span><span class="v">BSc Digital Systems</span></div>
@@ -427,27 +478,13 @@
 </section>
 
 <!-- ============ WORK ============ -->
-<section id="work" class="wrap">
+<section id="work" class="wrap" data-scene="quiet">
   <div class="sec-head reveal">
     <div class="eyebrow">Experience</div>
     <h2>Where I've worked</h2>
   </div>
 
-  <div class="job reveal">
-    <div class="when">Aug 2026 — Oct 2026</div>
-    <div>
-      <h3>Artificial Intelligence Engineer</h3>
-      <div class="org">Philon · Freelancer (Contract)</div>
-      <ul>
-        <li>Two-month freelance contract to deliver a per-frame video classifier. The existing pipeline wasn't usable, so I <strong>built it from scratch</strong>, starting with a hand-labelled held-out test set.</li>
-        <li>Used <strong>knowledge distillation</strong>, prompting a teacher model to classify frames as training targets, and replaced whole-frame mean pooling with <strong>region pooling</strong> over the parts of the frame most likely to carry the signal, the largest single gain in the metrics.</li>
-        <li>Built a classifier around a ~400M-parameter encoder, reaching <strong>0.895 precision</strong> and <strong>0.933 accuracy</strong>.</li>
-        <li>Compressed it to an encoder with <strong>~5&times; fewer parameters</strong>, holding <strong>0.840 precision</strong>, and pipelined inference so the GPU is never idle, cutting inference from <strong>7.37 to 1.72 ms/frame (4.3&times; faster)</strong>. <a href="projects/philon.html" style="color:var(--accent-2);text-decoration:underline;text-underline-offset:3px"></a></li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="job reveal">
+  <div class="job reveal" id="prom">
     <div class="when">Sept 2024 — Sept 2025</div>
     <div>
       <h3>Head of Autonomous System</h3>
@@ -466,16 +503,16 @@
            =================================================================== -->
 
       <div class="media-row">
-        <video class="media ratio-9-16" controls preload="metadata" poster="assets/prom-run-poster.jpg">
+        <video class="media ratio-9-16" controls preload="none" poster="assets/prom-run-poster.jpg">
           <source src="assets/prom-run-web.mp4" type="video/mp4">
         </video>
 
         <!-- PHOTO GALLERY -->
         <div class="gallery">
-          <img class="media ratio-4-3 zoomable" style="border-radius:10px" src="assets/prom1.jpg" alt="Prom Racing autonomous car">
-          <img class="media ratio-4-3 zoomable" style="border-radius:10px" src="assets/prom2.jpg" alt="Prom Racing autonomous car">
-          <img class="media ratio-4-3 zoomable" style="border-radius:10px" src="assets/prom3.jpg" alt="Prom Racing autonomous car">
-          <img class="media ratio-4-3 zoomable" style="border-radius:10px" src="assets/prom4.jpg" alt="Prom Racing autonomous car">
+          <img loading="lazy" decoding="async" class="media ratio-4-3 zoomable" style="border-radius:10px" src="assets/prom1.jpg" alt="Prom Racing autonomous car">
+          <img loading="lazy" decoding="async" class="media ratio-4-3 zoomable" style="border-radius:10px" src="assets/prom2.jpg" alt="Prom Racing autonomous car">
+          <img loading="lazy" decoding="async" class="media ratio-4-3 zoomable" style="border-radius:10px" src="assets/prom3.jpg" alt="Prom Racing autonomous car">
+          <img loading="lazy" decoding="async" class="media ratio-4-3 zoomable" style="border-radius:10px" src="assets/prom4.jpg" alt="Prom Racing autonomous car">
         </div>
       </div>
     </div>
@@ -494,22 +531,56 @@
     </div>
   </div>
 
-  <div class="job reveal">
-    <div class="when">Sept 2024 — <span class="now">Present</span></div>
-    <div>
-      <h3>Student Researcher</h3>
-      <div class="org">NCSR Demokritos · Institute of Nuclear &amp; Particle Physics</div>
-      <ul>
-        <li>Graph neural networks (<strong>GraphNet</strong>) for neutrino event reconstruction in the ANNIE experiment.</li>
-        <li>Co-built <a href="https://zenodo.org/records/16942988" target="_blank" rel="noopener" style="color:var(--accent-2);text-decoration:underline;text-underline-offset:3px"><strong>root2data</strong></a>, an open-source <strong>ROOT → SQLite / Parquet / H5</strong> converter, adopted by the Fermilab collaboration.</li>
+</section>
+
+<!-- ============ FIG 4, NCSR DEMOKRITOS AND THESIS ============ -->
+<section class="scene annie" id="demokritos" data-scene="water">
+  <div class="stage">
+    <div class="copy">
+      <p class="when">Sept 2024 — <em>Present</em></p>
+      <h2>Student Researcher</h2>
+      <p class="org">NCSR Demokritos · Institute of Nuclear &amp; Particle Physics</p>
+      <p class="body">Graph neural networks (<strong>GraphNet</strong>) for neutrino event reconstruction in the ANNIE experiment.</p>
+      <p class="aside">A neutrino strikes a nucleus inside a water molecule and a muon flies out. The muon outruns light in water, so it trails a cone of faint light called Cherenkov radiation.</p>
+    </div>
+    <p class="figcap"><b>Fig. 4a</b>Illustrative neutrino interaction in water, not to scale</p>
+  </div>
+</section>
+<section class="scene annie tank" id="thesis" data-scene="tank">
+  <div class="stage">
+    <div class="copy">
+      <p class="when">BSc Thesis</p>
+      <h2>Neutrino Event Reconstruction with GNNs</h2>
+      <p class="body">Designed and fine-tuned models on the GraphNet architecture to reconstruct neutrino events from PMT pulse data, supervised by NCSR Demokritos' Institute of Nuclear &amp; Particle Physics, in collaboration with Fermilab.</p>
+      <div class="detail">
+      <ul class="points">
+        <li>Co-built <a href="https://zenodo.org/records/16942988" target="_blank" rel="noopener">root2data</a>, an open-source <strong>ROOT → SQLite / Parquet / H5</strong> converter, adopted by the Fermilab collaboration.</li>
         <li>Co-authored a paper on this work, currently under review at <strong>JINST</strong> (Journal of Instrumentation).</li>
       </ul>
+      <p class="org">NCSR "Demokritos" x Fermilab</p>
+      <a class="action" href="assets/thesis-preview.pdf" target="_blank" rel="noopener">View thesis preview</a>
+      </div>
     </div>
+    <p class="figcap"><b>Fig. 4b</b>Illustrative Cherenkov ring on a wall of photosensors, then joined into a graph</p>
+  </div>
+</section>
+
+<!-- ============ FIG 5, MSC ============ -->
+<section class="scene msc" id="msc" data-scene="femur">
+  <div class="stage">
+    <figure class="slice" aria-hidden="true"><canvas id="slice"></canvas><figcaption>Slice at the plane</figcaption></figure>
+    <div class="copy">
+      <p class="when">MSc · 2026 — <em>Present</em></p>
+      <h2>Translational Engineering in Health &amp; Medicine</h2>
+      <p class="body">Master's at NTUA, applying my robotics and machine-learning background to research aimed at improving patient outcomes.</p>
+      <p class="org">National Technical University of Athens (NTUA)</p>
+    </div>
+    <p class="figcap"><b>Fig. 5</b>Illustrative femur from a procedural model with a simulated CT slice</p>
   </div>
 </section>
 
 <!-- ============ RESEARCH / EDUCATION ============ -->
-<section id="research" class="wrap">
+<section id="research" class="wrap" data-scene="quiet">
   <div class="sec-head reveal">
     <div class="eyebrow">Research &amp; Education</div>
     <h2>The science side</h2>
@@ -517,23 +588,10 @@
   </div>
   <div class="cards2">
     <div class="rcard reveal">
-      <div class="tag">MSc · 2026 — Present</div>
-      <h3>Translational Engineering in Health &amp; Medicine</h3>
-      <p>Master's at NTUA, applying my robotics and machine-learning background to research aimed at improving patient outcomes.</p>
-      <div class="meta">National Technical University of Athens (NTUA)</div>
-    </div>
-    <div class="rcard reveal">
       <div class="tag">BSc · 2021 — 2025</div>
       <h3>Digital Systems</h3>
       <p>Coursework and projects across machine learning, computer vision, digital image processing, and multi-agent systems.</p>
       <div class="meta">University of Piraeus</div>
-    </div>
-    <div class="rcard reveal">
-      <div class="tag">BSc Thesis</div>
-      <h3>Neutrino Event Reconstruction with GNNs</h3>
-      <p>Designed and fine-tuned models on the GraphNet architecture to reconstruct neutrino events from PMT pulse data, supervised by NCSR Demokritos' Institute of Nuclear &amp; Particle Physics, in collaboration with Fermilab.</p>
-      <div class="meta">NCSR "Demokritos" x Fermilab</div>
-      <a href="assets/thesis-preview.pdf" target="_blank" rel="noopener" style="display:inline-block;margin-top:14px;color:var(--accent);text-decoration:underline;text-underline-offset:3px;font-family:var(--mono);font-size:13px">view thesis preview &rarr;</a>
     </div>
   </div>
 
@@ -625,7 +683,7 @@
 
     <!-- PROJECT 0 -->
     <a class="proj reveal" href="projects/philon.html">
-      <video class="media ratio-16-9" style="object-fit:cover;object-position:center 55%" autoplay muted loop playsinline preload="auto" poster="assets/projects/philon/humanoid-demo-poster.jpg" aria-label="Humanoid robot autonomously lifting the left box and placing it on top of the right box (3x speed)">
+      <video class="media ratio-16-9" style="object-fit:cover;object-position:center 55%" data-autoplay muted loop playsinline preload="none" poster="assets/projects/philon/humanoid-demo-poster.jpg" aria-label="Humanoid robot autonomously lifting the left box and placing it on top of the right box (3x speed)">
         <source src="assets/projects/philon/humanoid-demo.mp4" type="video/mp4">
       </video>
       <div class="body">
@@ -638,7 +696,7 @@
 
     <!-- PROJECT 1 -->
     <a class="proj reveal" href="projects/cone-detection.html">
-      <img class="media ratio-16-9" style="object-fit:cover;object-position:center" src="assets/projects/cone-detection/lidar-estimate-sync.gif" alt="On-car LiDAR-camera detection next to the simulator's estimate selection">
+      <img loading="lazy" decoding="async" class="media ratio-16-9" style="object-fit:cover;object-position:center" src="assets/projects/cone-detection/lidar-estimate-sync.gif" alt="On-car LiDAR-camera detection next to the simulator's estimate selection">
       <div class="body">
         <div class="ksmall">Autonomous perception</div>
         <h3>Cone detection &amp; pose estimation</h3>
@@ -650,7 +708,7 @@
     <!-- HIDDEN: sentiment-analysis (remove this comment wrapper to show again)
     PROJECT 2
     <a class="proj reveal" href="projects/sentiment-analysis.html">
-      <img class="media ratio-16-9" style="object-fit:cover;object-position:center" src="assets/projects/sentiment-analysis/app-home-hover.png" alt="Demo app for the sentiment classifier: movie poster cards with a Leave a Review overlay">
+      <img loading="lazy" decoding="async" class="media ratio-16-9" style="object-fit:cover;object-position:center" src="assets/projects/sentiment-analysis/app-home-hover.png" alt="Demo app for the sentiment classifier: movie poster cards with a Leave a Review overlay">
       <div class="body">
         <div class="ksmall">NLP · Machine learning</div>
         <h3>Sentiment analysis system</h3>
@@ -662,7 +720,7 @@
 
     <!-- PROJECT 3 -->
     <a class="proj reveal" href="projects/multi-agent-system.html">
-      <img class="media ratio-16-9" style="object-fit:cover;object-position:center" src="assets/projects/multi-agent-system/jason.png" alt="Bar chart comparing mean points collected per agent across 1,301 simulation runs">
+      <img loading="lazy" decoding="async" class="media ratio-16-9" style="object-fit:cover;object-position:center" src="assets/projects/multi-agent-system/jason.png" alt="Bar chart comparing mean points collected per agent across 1,301 simulation runs">
       <div class="body">
         <div class="ksmall">Multi-agent systems</div>
         <h3>Negotiating Multi-Agent System</h3>
@@ -674,7 +732,7 @@
     <!-- HIDDEN: rpm-project (remove this comment wrapper to show again)
     PROJECT 4
     <a class="proj reveal" href="projects/rpm-project.html">
-      <img class="media ratio-16-9" style="object-fit:cover;object-position:center" src="assets/projects/rpm-project/alerts-ui.png" alt="RPM Alerts UI: a table of SpO2 alerts with severity pills and an ACK action">
+      <img loading="lazy" decoding="async" class="media ratio-16-9" style="object-fit:cover;object-position:center" src="assets/projects/rpm-project/alerts-ui.png" alt="RPM Alerts UI: a table of SpO2 alerts with severity pills and an ACK action">
       <div class="body">
         <div class="ksmall">Backend systems</div>
         <h3>RPM project</h3>
@@ -740,6 +798,8 @@
     </div>
   </div>
 </section>
+
+</main>
 
 <footer class="foot">
   <div class="wrap foot-inner">
@@ -821,80 +881,12 @@
   },{rootMargin:'-45% 0px -50% 0px'});
   secs.forEach(s=>spy.observe(s));
 
-  /* ---------- ambient point-cloud / cone field (his subject: driverless perception) ---------- */
-  (function(){
-    const reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
-    const c=document.getElementById('field');
-    if(!c) return;
-    const ctx=c.getContext('2d');
-    let w,h,dpr,pts=[],cones=[],t=0;
-
-    function size(){
-      dpr=Math.min(window.devicePixelRatio||1,2);
-      const r=c.getBoundingClientRect();
-      w=r.width;h=r.height;
-      c.width=w*dpr;c.height=h*dpr;
-      ctx.setTransform(dpr,0,0,dpr,0,0);
-      build();
-    }
-    function build(){
-      const density=Math.floor((w*h)/9000);
-      pts=[];
-      for(let i=0;i<density;i++){
-        pts.push({
-          x:Math.random()*w, y:Math.random()*h,
-          z:Math.random(),                 // depth → colour + size
-          vx:(Math.random()-.5)*0.12,
-          vy:(Math.random()-.5)*0.12,
-        });
-      }
-      // a few "cones" = the thing a driverless car looks for
-      cones=[];
-      const n=Math.min(7,Math.max(3,Math.floor(w/230)));
-      for(let i=0;i<n;i++){
-        cones.push({x:(i+.5)/n*w+(Math.random()-.5)*60, y:h*(.35+Math.random()*.5), ph:Math.random()*6.28});
-      }
-    }
-    function mix(a,b,t){return a+(b-a)*t}
-    function draw(){
-      ctx.clearRect(0,0,w,h);
-      // faint depth grid
-      ctx.strokeStyle='rgba(120,140,170,0.05)';ctx.lineWidth=1;
-      const gy=h*0.62;
-      for(let i=0;i<7;i++){
-        const yy=gy+i*i*3.2;
-        ctx.beginPath();ctx.moveTo(0,yy);ctx.lineTo(w,yy);ctx.stroke();
-      }
-      // points (LiDAR-intensity colour: teal→amber by depth)
-      for(const p of pts){
-        p.x+=p.vx;p.y+=p.vy;
-        if(p.x<0)p.x=w;if(p.x>w)p.x=0;if(p.y<0)p.y=h;if(p.y>h)p.y=0;
-        const r=mix(246,53,p.z), g=mix(178,208,p.z), b=mix(60,186,p.z);
-        const a=0.10+p.z*0.30;
-        const sz=0.6+p.z*1.6;
-        ctx.fillStyle='rgba('+(r|0)+','+(g|0)+','+(b|0)+','+a+')';
-        ctx.beginPath();ctx.arc(p.x,p.y,sz,0,6.283);ctx.fill();
-      }
-      // cones: soft amber glow that gently breathes
-      for(const co of cones){
-        const pulse=reduce?0.5:(Math.sin(t*0.015+co.ph)*0.5+0.5);
-        const R=10+pulse*7;
-        const grad=ctx.createRadialGradient(co.x,co.y,0,co.x,co.y,R*2.4);
-        grad.addColorStop(0,'rgba(246,178,60,'+(0.16+pulse*0.14)+')');
-        grad.addColorStop(1,'rgba(246,178,60,0)');
-        ctx.fillStyle=grad;
-        ctx.beginPath();ctx.arc(co.x,co.y,R*2.4,0,6.283);ctx.fill();
-        ctx.fillStyle='rgba(246,178,60,'+(0.5+pulse*0.3)+')';
-        ctx.beginPath();ctx.arc(co.x,co.y,1.7,0,6.283);ctx.fill();
-      }
-      t++;
-      if(!reduce) raf=requestAnimationFrame(draw);
-    }
-    let raf;
-    size();
-    draw();
-    window.addEventListener('resize',()=>{cancelAnimationFrame(raf);size();if(reduce)draw();});
-  })();
+  /* nav gets a backing once the page moves */
+  const nav=document.querySelector('header.nav');
+  const solid=()=>nav.classList.toggle('solid',scrollY>30);
+  solid();addEventListener('scroll',solid,{passive:true});
 </script>
+<script type="module" src="assets/js/home.js"></script>
+
 </body>
 </html>
